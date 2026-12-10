@@ -32,7 +32,7 @@ def prepare(root: Path) -> tuple[str, int]:
     # handling, ordinary subreddits, r/popular, cached/offline pages and OAuth
     # behavior stay unchanged.
     old = '''        return orGql({
-            val res = client.getResult("$base/${sort.path}", postsQuery(sort, time, after, limit))
+            val res = client.getResult("$base/${sort.path}", postsQuery(sort, time, after, limit, srDetail = !isOneCommunity(subreddit)))
             parse { parsePostListing(res.json, res.fromCache) }
         }) {
             // Reddit's app loads a feed page as post ids, then the posts by id
@@ -69,7 +69,7 @@ def prepare(root: Path) -> tuple[str, int]:
             return Listing(emptyList(), null)
         }
         return orGql({
-            val res = client.getResult("$base/${sort.path}", postsQuery(sort, time, after, limit))
+            val res = client.getResult("$base/${sort.path}", postsQuery(sort, time, after, limit, srDetail = !isOneCommunity(subreddit)))
             val listing = parse { parsePostListing(res.json, res.fromCache) }
             if (shouldRetryEmptyAllFeed(
                     subreddit = subreddit,
