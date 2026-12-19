@@ -31,7 +31,7 @@ def prepare(root: Path) -> tuple[str, int]:
     # Important: this alters only the r/all empty-result path. Existing 403
     # handling, ordinary subreddits, r/popular, cached/offline pages and OAuth
     # behavior stay unchanged.
-    old = '''        return orGql({
+    old = '''        return orGql("feed", {
             val res = client.getResult("$base/${sort.path}", postsQuery(sort, time, after, limit, srDetail = !isOneCommunity(subreddit)))
             parse { parsePostListing(res.json, res.fromCache) }
         }) {
@@ -68,7 +68,7 @@ def prepare(root: Path) -> tuple[str, int]:
             }
             return Listing(emptyList(), null)
         }
-        return orGql({
+        return orGql("feed", {
             val res = client.getResult("$base/${sort.path}", postsQuery(sort, time, after, limit, srDetail = !isOneCommunity(subreddit)))
             val listing = parse { parsePostListing(res.json, res.fromCache) }
             if (shouldRetryEmptyAllFeed(
